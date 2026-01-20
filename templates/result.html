@@ -1,0 +1,11 @@
+{% extends 'base.html' %}
+{% block content %}
+<div style="display: flex; justify-content: center; align-items: center; min-height: 60vh;">
+    <div class="card" style="text-align: center; width: 100%; max-width: 500px; padding: 50px;">
+        <h1 style="color: #4F46E5; font-size: 3rem; margin: 0;">{{ score }} / {{ total }}</h1>
+        <p style="font-size: 1.2rem; color: gray;">Your Final Score</p>
+        <hr style="border: 0; border-top: 1px solid #E5E7EB; margin: 30px 0;">
+        <a href="{{ url_for('dashboard') }}" class="btn">Return to Dashboard</a>
+    </div>
+</div>
+{% endblock %}

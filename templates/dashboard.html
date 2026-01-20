@@ -1,0 +1,63 @@
+{% extends 'base.html' %}
+{% block content %}
+<h2>Dashboard</h2>
+
+{% if user.role == 'admin' %}
+    <div class="card">
+        <h3>Add New Question</h3>
+        <form action="{{ url_for('add_question') }}" method="POST">
+            <input type="text" name="q_text" placeholder="Enter Question Text" required>
+            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px;">
+                <input type="text" name="opt_a" placeholder="Option A" required>
+                <input type="text" name="opt_b" placeholder="Option B" required>
+                <input type="text" name="opt_c" placeholder="Option C" required>
+                <input type="text" name="opt_d" placeholder="Option D" required>
+            </div>
+            <label style="font-size: 12px; font-weight: 600;">Correct Answer:</label>
+            <select name="correct">
+                <option value="A">Option A</option>
+                <option value="B">Option B</option>
+                <option value="C">Option C</option>
+                <option value="D">Option D</option>
+            </select>
+            <button type="submit" class="btn">Add to Quiz</button>
+        </form>
+    </div>
+
+    <div class="card">
+        <h3>Existing Questions</h3>
+        <table>
+            <tr><th>ID</th><th>Question</th><th>Answer</th></tr>
+            {% for q in questions %}
+            <tr>
+                <td>{{ q.id }}</td>
+                <td>{{ q.question_text }}</td>
+                <td><b>{{ q.correct_option }}</b></td>
+            </tr>
+            {% endfor %}
+        </table>
+    </div>
+
+{% else %}
+    <div class="card" style="text-align: center;">
+        <h3>Ready for the Challenge?</h3>
+        <p>Click below to start your visual quiz assessment.</p>
+        <a href="{{ url_for('quiz') }}" class="btn" style="max-width: 200px;">Start New Quiz</a>
+    </div>
+
+    <div class="card">
+        <h3>Your Past Results</h3>
+        <table>
+            <tr><th>Date</th><th>Score</th></tr>
+            {% for r in results %}
+            <tr>
+                <td>{{ r.date }}</td>
+                <td><span style="background: #D1FAE5; color: #065F46; padding: 4px 8px; border-radius: 12px; font-size: 12px; font-weight: 600;">{{ r.score }} Points</span></td>
+            </tr>
+            {% else %}
+            <tr><td colspan="2" style="text-align: center;">No attempts yet.</td></tr>
+            {% endfor %}
+        </table>
+    </div>
+{% endif %}
+{% endblock %}

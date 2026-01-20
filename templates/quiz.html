@@ -1,0 +1,18 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="card">
+    <h2 style="border-bottom: 2px solid #F3F4F6; padding-bottom: 10px; margin-bottom: 20px;">Final Assessment</h2>
+    <form method="POST">
+        {% for q in questions %}
+        <div class="question-item">
+            <p style="font-weight: 600; margin-top: 0;">Q{{ loop.index }}: {{ q.question_text }}</p>
+            <label><input type="radio" name="q_{{ q.id }}" value="A" required> {{ q.option_a }}</label>
+            <label><input type="radio" name="q_{{ q.id }}" value="B"> {{ q.option_b }}</label>
+            <label><input type="radio" name="q_{{ q.id }}" value="C"> {{ q.option_c }}</label>
+            <label><input type="radio" name="q_{{ q.id }}" value="D"> {{ q.option_d }}</label>
+        </div>
+        {% endfor %}
+        <button type="submit" class="btn" style="margin-top: 20px;">Submit Quiz</button>
+    </form>
+</div>
+{% endblock %}
